@@ -1,5 +1,5 @@
 SHISUI | PROJECT SPARKL
-TASK 3 – SUBTASK 3: SHOW LEARNING LEVELS AND ASSESSMENTS
+TASK 3 – SUBTASK 3: SHOW LEARNING LEVELS AND ASSESSMENTS.
 
 Files
 - SparkL_Task3_Subtask3_Learning_Levels_Assessments.html: standalone browser prototype (HTML, CSS and JavaScript embedded).
