@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SparkL | Task 3 Subtask 3 – Learning Levels & Assessments</title>
+<style>
+:root{--navy:#142b4a;--blue:#2463a6;--pale:#edf5fc;--line:#d9e4ef;--ink:#182b40;--muted:#62758a;--green:#16794b;--amber:#946200;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f3f7fb;color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(115deg,#142b4a,#2463a6);color:white;padding:25px max(20px,calc((100% - 1120px)/2))}
+header small{opacity:.85;letter-spacing:.08em;font-weight:700}header h1{margin:7px 0;font-size:clamp(23px,4vw,32px)}header p{margin:0;max-width:760px;color:#e2edf8}
+main{max-width:1120px;margin:24px auto;padding:0 18px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px;box-shadow:0 5px 18px #17365a0a}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:end}.field{flex:1;min-width:190px}label{display:block;font-weight:650;margin-bottom:6px}select,input,textarea{width:100%;border:1px solid #cbd8e6;border-radius:9px;padding:10px 11px;font:inherit;color:var(--ink);background:white}textarea{min-height:66px;resize:vertical}
+.student{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}.badge{display:inline-block;background:var(--pale);color:var(--blue);padding:5px 9px;border-radius:30px;font-size:12px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin-top:16px}.stat{background:#f6f9fc;border:1px solid var(--line);padding:13px;border-radius:11px}.stat b{display:block;font-size:23px;color:var(--navy)}.stat span{color:var(--muted);font-size:13px}
+.subject{border:1px solid var(--line);border-radius:13px;margin:14px 0;overflow:hidden}.subject h3{margin:0;background:#edf4fb;padding:13px 15px;color:var(--navy)}.checkpoints{display:grid;grid-template-columns:repeat(3,1fr);gap:0}.checkpoint{padding:15px;border-top:1px solid var(--line)}.checkpoint+.checkpoint{border-left:1px solid var(--line)}
+.checkpoint h4{margin:0 0 9px;display:flex;justify-content:space-between;gap:8px}.status{font-size:11px;color:var(--amber);background:#fff5dc;padding:3px 7px;border-radius:20px}.status.done{color:var(--green);background:#e7f6ee}
+.small{font-size:12px;color:var(--muted)}.btn{border:0;background:var(--blue);color:white;font-weight:700;border-radius:9px;padding:11px 17px;cursor:pointer}.btn.secondary{background:#e8f0f8;color:var(--navy)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.notice{background:#fff8e7;border:1px solid #f0dfb4;color:#624c17;padding:12px 14px;border-radius:10px;font-size:13px}
+footer{max-width:1120px;margin:0 auto 30px;padding:0 18px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.checkpoints{grid-template-columns:1fr}.checkpoint+.checkpoint{border-left:0}.checkpoint{border-bottom:1px solid var(--line)}}
+</style></head><body>
+<header><small>SHISUI | PROJECT SPARKL · TASK 3</small><h1>Learning Levels & Assessments</h1><p>View and record Starting, Periodic and Ending assessment information for Kannada, English and Mathematics. Learning levels are entered as recorded; no grading scale or level is assumed.</p></header>
+<main>
+<section class="panel">
+<div class="row">
+<div class="field"><label for="student">Select student</label><select id="student"></select></div>
+<div class="field"><label for="year">Academic year</label><select id="year"></select></div>
+</div>
+<div class="student" style="margin-top:15px"><div><strong id="studentName">—</strong><div class="small" id="studentMeta"></div></div><span class="badge">SIMULATED DATA ONLY</span></div>
+<div class="stats">
+<div class="stat"><b id="subjectCount">3</b><span>Subjects</span></div>
+<div class="stat"><b id="completedCount">0 / 9</b><span>Assessment checkpoints entered</span></div>
+<div class="stat"><b id="startEndCount">0 / 6</b><span>Starting & Ending levels entered</span></div>
+</div></section>
+<div class="notice"><strong>Data note:</strong> The supplied Task 2 dataset contains no recorded assessment dates, learning levels or skill-grade outputs. Blank fields are therefore shown as “Not entered”. Enter only educator-recorded values. Do not infer a level from school grade or create a new scale.</div>
+<section class="panel" style="margin-top:18px">
+<div class="student"><div><h2 style="margin:0">Subject-wise learning record</h2><div class="small">Starting and Ending are shown separately from Periodic results.</div></div><span class="badge">Kannada · English · Mathematics</span></div>
+<div id="subjects"></div>
+<div class="actions"><button class="btn" id="saveAll">Save assessment records</button><button class="btn secondary" id="resetView">Reload saved records</button></div>
+<p class="small" id="message" role="status"></p>
+</section>
+</main>
+<footer>Prototype note: records are saved in this browser using localStorage on this device. This is a simulated local prototype, not a live SparkL database or official SparkL grading system.</footer>
+<script>
+const students = [{"student_uid": "SPK-SIM-001", "student_name": "Student A (Simulated)", "centre_id": "CTR-SIM-01", "centre_name": "Centre A (Fictional)", "school_grade": "Std 4 (Simulated)", "academic_records": [{"academic_year": "2026-27 (Illustrative)", "attendance_record": {"sessions_attended": 19, "total_sessions": 22, "display": "19 / 22 sessions (illustrative Term 1)"}, "attendance_entries": [], "subjects": [{"subject": "Kannada", "assessments": [{"assessment_period": "Starting", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Periodic", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Ending", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}]}, {"subject": "English", "assessments": [{"assessment_period": "Starting", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Periodic", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Ending", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}]}, {"subject": "Mathematics", "assessments": [{"assessment_period": "Starting", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Periodic", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Ending", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}]}], "progress_comparison": [], "educator_observation": null, "next_practice_guidance": null, "recheck_date": null}]}, {"student_uid": "SPK-SIM-002", "student_name": "Student B (Simulated)", "centre_id": "CTR-SIM-02", "centre_name": "Centre B (Fictional)", "school_grade": null, "academic_records": [{"academic_year": "2025-26 (Illustrative)", "attendance_record": null, "attendance_entries": [], "subjects": [{"subject": "Kannada", "assessments": [{"assessment_period": "Starting", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Periodic", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Ending", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}]}, {"subject": "English", "assessments": [{"assessment_period": "Starting", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Periodic", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Ending", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}]}, {"subject": "Mathematics", "assessments": [{"assessment_period": "Starting", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Periodic", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Ending", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}]}], "progress_comparison": [], "educator_observation": null, "next_practice_guidance": null, "recheck_date": null}, {"academic_year": "2026-27 (Illustrative)", "attendance_record": null, "attendance_entries": [], "subjects": [{"subject": "Kannada", "assessments": [{"assessment_period": "Starting", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Periodic", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Ending", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}]}, {"subject": "English", "assessments": [{"assessment_period": "Starting", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Periodic", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Ending", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}]}, {"subject": "Mathematics", "assessments": [{"assessment_period": "Starting", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Periodic", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Ending", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}]}], "progress_comparison": [], "educator_observation": null, "next_practice_guidance": null, "recheck_date": null}]}, {"student_uid": "SPK-SIM-003", "student_name": "Student C (Simulated)", "centre_id": "CTR-SIM-01", "centre_name": "Centre A (Fictional)", "school_grade": null, "academic_records": [{"academic_year": "2025-26 (Illustrative)", "attendance_record": null, "attendance_entries": [], "subjects": [{"subject": "Kannada", "assessments": [{"assessment_period": "Starting", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Periodic", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Ending", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}]}, {"subject": "English", "assessments": [{"assessment_period": "Starting", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Periodic", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Ending", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}]}, {"subject": "Mathematics", "assessments": [{"assessment_period": "Starting", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Periodic", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Ending", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}]}], "progress_comparison": [], "educator_observation": null, "next_practice_guidance": null, "recheck_date": null}]}, {"student_uid": "SPK-SIM-004", "student_name": "Student D (Simulated)", "centre_id": "CTR-SIM-03", "centre_name": "Centre C (Fictional)", "school_grade": null, "academic_records": [{"academic_year": "2025-26 (Illustrative)", "attendance_record": null, "attendance_entries": [], "subjects": [{"subject": "Kannada", "assessments": [{"assessment_period": "Starting", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Periodic", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Ending", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}]}, {"subject": "English", "assessments": [{"assessment_period": "Starting", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Periodic", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Ending", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}]}, {"subject": "Mathematics", "assessments": [{"assessment_period": "Starting", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Periodic", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Ending", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}]}], "progress_comparison": [], "educator_observation": null, "next_practice_guidance": null, "recheck_date": null}, {"academic_year": "2026-27 (Illustrative)", "attendance_record": null, "attendance_entries": [], "subjects": [{"subject": "Kannada", "assessments": [{"assessment_period": "Starting", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Periodic", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Ending", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}]}, {"subject": "English", "assessments": [{"assessment_period": "Starting", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Periodic", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Ending", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}]}, {"subject": "Mathematics", "assessments": [{"assessment_period": "Starting", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Periodic", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}, {"assessment_period": "Ending", "assessment_date": null, "recorded_learning_level": null, "skill_grade_output": null, "demonstrated_skill_evidence": null}]}], "progress_comparison": [], "educator_observation": null, "next_practice_guidance": null, "recheck_date": null}]}];
+const SUBJECTS=["Kannada","English","Mathematics"];
+const PERIODS=["Starting","Periodic","Ending"];
+const $=id=>document.getElementById(id);
+const key=(uid,year)=>"sparkl_t3s3_"+uid+"_"+year;
+let activeRecord=null, activeStudent=null, activeYear="";
+function safe(v){return v==null?"":String(v)}
+function findRecord(s,y){return (s.academic_records||[]).find(r=>r.academic_year===y)}
+function init(){
+ $("student").innerHTML=students.map(s=>`<option value="${s.student_uid}">${s.student_name} — ${s.student_uid}</option>`).join("");
+ $("student").addEventListener("change",loadYears);
+ $("year").addEventListener("change",render);
+ $("saveAll").addEventListener("click",save);
+ $("resetView").addEventListener("click",render);
+ loadYears();
+}
+function loadYears(){
+ activeStudent=students.find(s=>s.student_uid===$("student").value)||students[0];
+ const years=(activeStudent.academic_records||[]).map(r=>r.academic_year);
+ $("year").innerHTML=years.map(y=>`<option>${y}</option>`).join("");
+ render();
+}
+function readData(){
+ const base=findRecord(activeStudent,activeYear);
+ let stored={};
+ try{stored=JSON.parse(localStorage.getItem(key(activeStudent.student_uid,activeYear))||"{}")}catch(e){}
+ return SUBJECTS.map(sub=>{
+  const original=(base?.subjects||[]).find(x=>x.subject===sub);
+  return {subject:sub,assessments:PERIODS.map(p=>{
+   const a=(original?.assessments||[]).find(x=>x.assessment_period===p)||{};
+   const saved=stored[sub]?.[p]||{};
+   return {assessment_period:p,assessment_date:saved.assessment_date??a.assessment_date??"",recorded_learning_level:saved.recorded_learning_level??a.recorded_learning_level??"",skill_grade_output:saved.skill_grade_output??a.skill_grade_output??"",demonstrated_skill_evidence:saved.demonstrated_skill_evidence??a.demonstrated_skill_evidence??""};
+  })};
+ });
+}
+function render(){
+ activeStudent=students.find(s=>s.student_uid===$("student").value)||students[0];
+ activeYear=$("year").value;
+ const rec=findRecord(activeStudent,activeYear);
+ $("studentName").textContent=activeStudent.student_name;
+ $("studentMeta").textContent=`${activeStudent.student_uid} · ${activeStudent.centre_name||activeStudent.centre?.centre_name||""} · ${activeStudent.centre_id||activeStudent.centre?.centre_id||""} · ${activeYear}`;
+ const subjects=readData();let total=0,se=0,required=0;
+ $("subjects").innerHTML=subjects.map(s=>`<article class="subject"><h3>${s.subject}</h3><div class="checkpoints">${s.assessments.map(a=>{
+ const filled=!!safe(a.recorded_learning_level).trim();if(filled)total++;if(a.assessment_period!=="Periodic"){required++;if(filled)se++}
+ return `<div class="checkpoint"><h4>${a.assessment_period}<span class="status ${filled?"done":""}">${filled?"Entered":"Not entered"}</span></h4>
+ <label>Date</label><input type="date" data-sub="${s.subject}" data-period="${a.assessment_period}" data-field="assessment_date" value="${safe(a.assessment_date)}">
+ <label style="margin-top:9px">Recorded learning level</label><input type="text" data-sub="${s.subject}" data-period="${a.assessment_period}" data-field="recorded_learning_level" value="${esc(a.recorded_learning_level)}" placeholder="Enter educator-recorded level">
+ <label style="margin-top:9px">Skill-grade output <span class="small">(if supplied)</span></label><input type="text" data-sub="${s.subject}" data-period="${a.assessment_period}" data-field="skill_grade_output" value="${esc(a.skill_grade_output)}" placeholder="Not entered">
+ <label style="margin-top:9px">Demonstrated skill evidence</label><textarea data-sub="${s.subject}" data-period="${a.assessment_period}" data-field="demonstrated_skill_evidence" placeholder="Add recorded evidence, if available">${esc(a.demonstrated_skill_evidence)}</textarea>
+ <div class="small" style="margin-top:7px">Period is kept separate; no automatic grade or progress score is calculated.</div></div>`;
+ }).join("")}</div></article>`).join("");
+ $("completedCount").textContent=`${total} / 9`;$("startEndCount").textContent=`${se} / ${required}`;
+ if(!rec)$("message").textContent="No academic-year record found for this student.";
+ else $("message").textContent="Showing the selected student's existing academic-year structure. Unentered values remain blank.";
+}
+function esc(v){return safe(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function save(){
+ const data={};
+ document.querySelectorAll("[data-sub]").forEach(el=>{
+  const s=el.dataset.sub,p=el.dataset.period,f=el.dataset.field;
+  data[s]??={};data[s][p]??={};data[s][p][f]=el.value.trim();
+ });
+ localStorage.setItem(key(activeStudent.student_uid,activeYear),JSON.stringify(data));
+ $("message").textContent="Saved in this browser for the selected student and academic year.";
+ render();
+}
+init();
+</script></body></html>
